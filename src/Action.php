@@ -26,6 +26,7 @@ use phpDocumentor\Reflection\DocBlock\Tags\PropertyRead;
 use phpDocumentor\Reflection\DocBlockFactory;
 use ReflectionClass;
 use ReflectionException;
+use ReflectionMethod;
 
 /**
  * Class Action
@@ -131,7 +132,7 @@ abstract class Action
         // @phpstan-ignore-next-line
         $instance = new static(...$arguments);
 
-        if ($runIfMethod
+        if ($runIfMethod instanceof ReflectionMethod
             && $runIfMethod->getDeclaringClass()->getName() === $reflectionClass->getName()
             && ! $instance->runIf()) {
             return null;
@@ -362,9 +363,7 @@ abstract class Action
      */
     private function standardizePayload(): void
     {
-        if (is_null($this->payload)) {
-            $this->payload = [];
-        }
+        $this->payload ??= [];
 
         if (is_array($this->payload)) {
             $this->payload = (object) $this->payload;

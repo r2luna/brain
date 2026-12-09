@@ -21,6 +21,7 @@ use phpDocumentor\Reflection\DocBlock\Tags\PropertyRead;
 use phpDocumentor\Reflection\DocBlockFactory;
 use ReflectionClass;
 use ReflectionException;
+use ReflectionMethod;
 use ReflectionType;
 use SplFileInfo;
 use Throwable;
@@ -427,7 +428,7 @@ class BrainMap
                 $properties = [];
                 $constructor = $reflection->getConstructor();
 
-                if ($constructor) {
+                if ($constructor instanceof ReflectionMethod) {
                     $parameters = $constructor->getParameters();
 
                     foreach ($parameters as $parameter) {

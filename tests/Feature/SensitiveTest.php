@@ -411,7 +411,7 @@ it('F10: redacts sensitive values from error messages in the finalize middleware
     $captured = captureEvents($event);
     $instance = new $unit(['email' => 'john@example.com', 'password' => 'secret123']);
 
-    expect(fn () => (new $middleware)->handle($instance, fn () => throw new RuntimeException('Invalid credentials: secret123')))
+    expect(fn () => (new $middleware)->handle($instance, fn (): never => throw new RuntimeException('Invalid credentials: secret123')))
         ->toThrow(RuntimeException::class);
 
     expect($captured)->toHaveCount(1)
